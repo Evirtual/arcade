@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcade · Edgaras Neverdauskas</title>
+<meta name="description" content="An arcade room of six free-play games: blackjack, Texas Hold'em, a slot machine, scratch cards, sudoku and an escape room. No real money.">
+<meta name="theme-color" content="#0a0612">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/arcade.css">
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+
+<header class="sign">
+  <h1 class="neon"><span>Arcade</span></h1>
+  <p class="lede">Six free-play games I built. Pick a machine and it opens the game. Free credits only, no real&nbsp;money.</p>
+</header>
+
+<main class="floor">
+  <ul class="row">
+    <li>
+      <a class="cab" href="https://evirtual.github.io/nightcap-21/"
+         style="--c1:#1d5a96;--c2:#0b2347;--c3:#050d1b;--acc:#f5c451;--glow:#5aa2ff">
+        <div class="marquee"><span class="kind">Blackjack</span><h2>Nightcap&nbsp;21</h2></div>
+        <div class="screen"><img src="icons/nightcap-21.png" alt="" width="384" height="384"></div>
+        <div class="deck">
+          <p>Blackjack from a six-deck shoe with a robot dealer. Five wins in a row fills the moon for a&nbsp;bonus.</p>
+          <span class="start">Play</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="cab" href="https://evirtual.github.io/velvet-river-6/"
+         style="--c1:#7a3198;--c2:#33134d;--c3:#0d0612;--acc:#f5c451;--glow:#c36bff">
+        <div class="marquee"><span class="kind">Texas Hold'em</span><h2>Velvet River&nbsp;6</h2></div>
+        <div class="screen"><img src="icons/velvet-river-6.png" alt="" width="384" height="384"></div>
+        <div class="deck">
+          <p>No-Limit Hold'em against computer players: a cash game, a Sit &amp; Go or a full&nbsp;tournament.</p>
+          <span class="start">Play</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="cab" href="https://evirtual.github.io/chime-rush-40/"
+         style="--c1:#8a1238;--c2:#500d27;--c3:#12040b;--acc:#ffc83a;--glow:#ff2d55">
+        <div class="marquee"><span class="kind">Slot machine</span><h2>Chime Rush&nbsp;40</h2></div>
+        <div class="screen"><img src="icons/chime-rush-40.png" alt="" width="384" height="384" loading="lazy"></div>
+        <div class="deck">
+          <p>Five reels and 40 lines, a gamble feature on wins and a Bell Rush respin bonus with four&nbsp;jackpots.</p>
+          <span class="start">Play</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="cab" href="https://evirtual.github.io/lucky-foil-5/"
+         style="--c1:#d8466f;--c2:#33265a;--c3:#0b0a14;--acc:#f5c451;--glow:#ff7aa8">
+        <div class="marquee"><span class="kind">Scratch cards</span><h2>Lucky Foil&nbsp;5</h2></div>
+        <div class="screen"><img src="icons/lucky-foil-5.png" alt="" width="384" height="384" loading="lazy"></div>
+        <div class="deck">
+          <p>A grid of six scratch tickets, each with its own rules, prize table and exact odds&nbsp;shown.</p>
+          <span class="start">Play</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="cab" href="https://evirtual.github.io/jade-lattice-9/"
+         style="--c1:#1f8a63;--c2:#0f2a20;--c3:#07110d;--acc:#9af0cd;--glow:#3fd6a0">
+        <div class="marquee"><span class="kind">Sudoku</span><h2>Jade Lattice&nbsp;9</h2></div>
+        <div class="screen"><img src="icons/jade-lattice-9.png" alt="" width="384" height="384" loading="lazy"></div>
+        <div class="deck">
+          <p>Every puzzle has one solution, over four levels graded by the techniques they&nbsp;need.</p>
+          <span class="start">Play</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="cab" href="https://evirtual.github.io/lilac-lantern-18/"
+         style="--c1:#7b4aa8;--c2:#2a1838;--c3:#120b1a;--acc:#f5c451;--glow:#c48df0">
+        <div class="marquee"><span class="kind">Escape room</span><h2>Lilac Lantern&nbsp;18</h2></div>
+        <div class="screen"><img src="icons/lilac-lantern-18.png" alt="" width="384" height="384" loading="lazy"></div>
+        <div class="deck">
+          <p>Escape rooms to work through: look for hidden keys, read the clues and open every&nbsp;lock.</p>
+          <span class="start">Play</span>
+        </div>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<footer class="exit">
+  <p>Every game runs in the browser, works offline and keeps its progress on your device. Nothing to buy and no real money&nbsp;anywhere.</p>
+  <p><a href="https://edgarasneverdauskas.com/">Back to edgarasneverdauskas.com</a></p>
+</footer>
+
+<script src="js/arcade.js" defer></script>
+</body>
+</html>
