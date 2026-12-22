@@ -9,7 +9,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 
 /* the room: neon-lit back wall fading into a patterned arcade carpet */
-.room{position:fixed;inset:0;z-index:-1;pointer-events:none;
+.room{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
   background:
     radial-gradient(60% 40% at 50% 0,#ff4fa326,transparent 70%),
     radial-gradient(40% 30% at 0 30%,#4fe3ff14,transparent 70%),
@@ -23,6 +23,36 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
     linear-gradient(90deg,#ffffff10 1px,transparent 1px) 0 0/48px 48px,
     linear-gradient(#ffffff10 1px,transparent 1px) 0 0/48px 48px;
   -webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+
+/* back-wall panels and a neon trim line round the room */
+.room::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/120px 100%,
+    linear-gradient(transparent 54%,#ffffff05 54% 55%,transparent 55%)}
+.trim{position:absolute;left:0;right:0;top:55%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--cyan),var(--pink) 30%,#ffd76a 50%,var(--pink) 70%,var(--cyan));
+  box-shadow:0 0 8px #ff4fa3,0 0 26px #ff4fa388,0 -40px 60px -30px #ff4fa355;opacity:.55}
+/* ceiling spotlights that sway slowly */
+.beam{position:absolute;top:-10vh;width:46vw;max-width:560px;height:120vh;transform-origin:50% 0;opacity:.22;filter:blur(6px);
+  background:conic-gradient(from 168deg at 50% 0,transparent,var(--c) 6deg 18deg,transparent 24deg);
+  -webkit-mask:linear-gradient(#000 20%,transparent 85%);mask:linear-gradient(#000 20%,transparent 85%);
+  animation:sway 11s ease-in-out infinite alternate}
+.b1{--c:var(--pink);left:-8%;transform:rotate(-14deg)}
+.b2{--c:#ffd76a;left:50%;margin-left:-23vw;opacity:.14;animation-duration:14s;animation-delay:-5s}
+.b3{--c:var(--cyan);right:-8%;transform:rotate(14deg);animation-delay:-7s}
+@media (min-width:1214px){.b2{margin-left:-280px}}
+/* neon outline shapes on the walls: a nod to the games (cards, the moon, a sudoku grid) */
+.glyph{position:absolute;width:clamp(34px,6vw,76px);height:auto;fill:none;stroke-width:1.6;stroke-linejoin:round;
+  stroke:var(--c);opacity:.5;filter:drop-shadow(0 0 4px var(--c)) drop-shadow(0 0 12px var(--c));
+  animation:drift 9s ease-in-out infinite alternate,flicker 7s linear infinite}
+.g1{--c:var(--cyan);left:5%;top:14%;transform:rotate(-12deg)}
+.g2{--c:var(--pink);right:6%;top:11%;transform:rotate(10deg);animation-delay:-3s,-2s}
+.g3{--c:#ffd76a;left:8%;top:40%;animation-delay:-6s,-4s}
+.g4{--c:#c48df0;right:7%;top:38%;animation-delay:-2s,-5s}
+.g5{--c:#ffd76a;left:4%;top:66%;transform:rotate(8deg);animation-delay:-4s,-1s}
+.g6{--c:#3fd6a0;right:5%;top:64%;transform:rotate(-8deg);animation-delay:-7s,-3s}
+.g7{--c:var(--pink);left:22%;top:28%;width:clamp(20px,3vw,34px);animation-delay:-1s,-6s}
+.g8{--c:var(--cyan);right:22%;top:26%;width:clamp(20px,3vw,30px);animation-delay:-5s,-2.5s}
+@media (max-width:699px){.g7,.g8{display:none}.glyph{opacity:.4}.g1{top:86%}.g2{top:84%}}
 
 /* neon sign */
 .sign{text-align:center;padding:clamp(56px,12vw,96px) 24px 0;max-width:640px;margin:0 auto}
@@ -101,6 +131,8 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 /* motion */
 @keyframes chase{to{background-position:14px 50%}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes sway{from{rotate:-7deg}to{rotate:7deg}}
+@keyframes drift{to{translate:0 -16px;rotate:6deg}}
 @keyframes pulse{50%{transform:scale(1.06)}}
 @keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
 @keyframes boot{0%{filter:brightness(1)}40%{filter:brightness(2.4) saturate(.4)}100%{filter:brightness(1)}}
