@@ -24,13 +24,9 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
     linear-gradient(#ffffff10 1px,transparent 1px) 0 0/48px 48px;
   -webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
 
-/* back-wall panels and a neon trim line round the room */
+/* faint back-wall panels */
 .room::before{content:"";position:absolute;inset:0;opacity:.5;
-  background:linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/120px 100%,
-    linear-gradient(transparent 54%,#ffffff05 54% 55%,transparent 55%)}
-.trim{position:absolute;left:0;right:0;top:55%;height:3px;border-radius:3px;
-  background:linear-gradient(90deg,var(--cyan),var(--pink) 30%,#ffd76a 50%,var(--pink) 70%,var(--cyan));
-  box-shadow:0 0 8px #ff4fa3,0 0 26px #ff4fa388,0 -40px 60px -30px #ff4fa355;opacity:.55}
+  background:linear-gradient(90deg,#ffffff07 1px,transparent 1px) 0 0/120px 100%}
 /* ceiling spotlights that sway slowly */
 .beam{position:absolute;top:-10vh;width:46vw;max-width:560px;height:120vh;transform-origin:50% 0;opacity:.22;filter:blur(6px);
   background:conic-gradient(from 168deg at 50% 0,transparent,var(--c) 6deg 18deg,transparent 24deg);
@@ -50,8 +46,8 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .g4{--c:#c48df0;right:7%;top:38%;animation-delay:-2s,-5s}
 .g5{--c:#ffd76a;left:4%;top:66%;transform:rotate(8deg);animation-delay:-4s,-1s}
 .g6{--c:#3fd6a0;right:5%;top:64%;transform:rotate(-8deg);animation-delay:-7s,-3s}
-.g7{--c:var(--pink);left:22%;top:28%;width:clamp(20px,3vw,34px);animation-delay:-1s,-6s}
-.g8{--c:var(--cyan);right:22%;top:26%;width:clamp(20px,3vw,30px);animation-delay:-5s,-2.5s}
+.g7{--c:var(--pink);left:15%;top:30%;width:clamp(20px,3vw,34px);animation-delay:-1s,-6s}
+.g8{--c:var(--cyan);right:15%;top:30%;width:clamp(20px,3vw,30px);animation-delay:-5s,-2.5s}
 @media (max-width:699px){.g7,.g8{display:none}.glyph{opacity:.4}.g1{top:86%}.g2{top:84%}}
 
 /* neon sign */
