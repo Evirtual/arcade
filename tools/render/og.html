@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- The 1200 x 630 social preview (og-image.jpg). Rebuild: serve the repo on port 5230 and run tools/render/build.sh -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@500&display=block">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0a0612;color:#f6eedb;font-family:Rubik,sans-serif}
+body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  background:
+    conic-gradient(from 168deg at 12% 0,transparent,#ff4fa344 6deg 18deg,transparent 24deg),
+    conic-gradient(from 168deg at 88% 0,transparent,#4fe3ff3a 6deg 18deg,transparent 24deg),
+    radial-gradient(60% 50% at 50% 0,#ff4fa330,transparent 70%),
+    linear-gradient(#0a0612,#160c24 60%,#0d0718)}
+body::after{content:"";position:absolute;left:-30%;right:-30%;bottom:0;height:34%;opacity:.35;
+  transform:perspective(500px) rotateX(55deg);transform-origin:bottom;
+  background:radial-gradient(circle,#ff4fa3 0 3px,transparent 4px) 0 0/48px 48px,radial-gradient(circle,#4fe3ff 0 3px,transparent 4px) 24px 24px/48px 48px;
+  -webkit-mask:linear-gradient(transparent,#000 60%)}
+h1{margin:0;font:400 104px/1 Bungee,sans-serif;letter-spacing:.04em;color:#ffe6f4;
+  text-shadow:0 0 4px #fff,0 0 12px #ff4fa3,0 0 28px #ff4fa3,0 0 60px #ff4fa3aa}
+h1 span{display:inline-block;padding:.18em .36em .1em;border:4px solid #bff4ff;border-radius:22px;
+  box-shadow:0 0 6px #fff,0 0 16px #4fe3ff,0 0 40px #4fe3ff88,inset 0 0 16px #4fe3ff66}
+p{margin:0;font-size:30px;color:#d9cfe6}
+ul{list-style:none;margin:6px 0 0;padding:0;display:flex;gap:26px;position:relative;z-index:1}
+li{display:flex;flex-direction:column;align-items:center;gap:10px;width:148px;font-size:17px;color:#efe6f6;text-align:center}
+li img{width:118px;height:118px;border-radius:24%;box-shadow:0 10px 26px #000a,0 0 26px var(--g)}
+</style></head><body>
+<h1><span>Arcade</span></h1>
+<p>Six free-play browser games. No real money.</p>
+<ul>
+  <li style="--g:#5aa2ff88"><img src="../../icons/nightcap-21.png" alt="">Blackjack</li>
+  <li style="--g:#c36bff88"><img src="../../icons/velvet-river-6.png" alt="">Texas Hold'em</li>
+  <li style="--g:#ff2d5588"><img src="../../icons/chime-rush-40.png" alt="">Slot machine</li>
+  <li style="--g:#ff7aa888"><img src="../../icons/lucky-foil-5.png" alt="">Scratch cards</li>
+  <li style="--g:#3fd6a088"><img src="../../icons/jade-lattice-9.png" alt="">Sudoku</li>
+  <li style="--g:#c48df088"><img src="../../icons/lilac-lantern-18.png" alt="">Escape room</li>
+</ul>
+</body></html>

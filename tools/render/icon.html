@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<!-- Renders favicon.svg at the window size: ?fill=1 fills the corners (apple-touch), ?bleed=1 also shrinks it into the safe zone (maskable). -->
+<html><head><style>html,body{margin:0;background:transparent;overflow:hidden}
+img{display:block;width:100vw;height:100vh}
+.fill body,.bleed body{background:#140a22}.bleed img{width:80vw;height:80vh;margin:10vh 10vw}</style></head>
+<body><img src="../../favicon.svg" alt=""><script>document.documentElement.className=location.search.includes('bleed')?'bleed':location.search.includes('fill')?'fill':''</script></body></html>

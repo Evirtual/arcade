@@ -29,3 +29,16 @@ changes its icon, run `py tools/sync-icons.py` (needs Pillow).
 
 Bulbs chase round each marquee, the sign flickers, icons bob, cabinets slide in as they scroll into view, and a
 tapped screen flashes before the game opens. With "reduce motion" turned on in the system settings, all of it stops.
+
+## Icons, social preview and search
+
+- `favicon.svg` is the source for the favicon (`favicon.ico`), the app icons (`icon-192.png`, `icon-512.png`,
+  `icon-maskable-512.png`, `apple-touch-icon.png`). `tools/render/og.html` is the source for `og-image.jpg`, the
+  1200 x 630 picture shown when the link is shared. To rebuild them all, serve the repo on port 5230 and run
+  `sh tools/render/build.sh` (needs Microsoft Edge and Pillow). Rebuild after a game changes its icon, since the
+  social picture shows all six.
+- `index.html` has the description, Open Graph and Twitter card tags, and JSON-LD listing the six games.
+- The site's address (`https://evirtual.github.io/arcade/`) is written in the canonical link, `og:url`, `og:image`,
+  `twitter:image`, the JSON-LD, `robots.txt` and `sitemap.xml`. Change them all together when the subdomain goes live.
+- Crawlers only read `robots.txt` at the root of a domain, so it does nothing at `evirtual.github.io/arcade/` and
+  starts to count on the subdomain. Until then, submit `sitemap.xml` in Google Search Console.
