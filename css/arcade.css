@@ -151,6 +151,10 @@ a.start{text-decoration:none}
 .corner{grid-area:1/1;position:relative;pointer-events:none;--ry:0deg;--lift:0px;transform:rotateY(var(--ry)) translateY(var(--lift));
   backface-visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
 .corner.on-back{--ry:180deg}
+/* The side facing away is also hidden outright, from the moment the turn passes edge-on: backface-visibility alone let a
+   phone show bits of it through the other side, such as the underline of a link */
+.flip>.cab{transition:transform .9s cubic-bezier(.45,.05,.25,1),box-shadow .25s ease,visibility 0s .45s}
+.flip:not(.turned)>.back,.flip.turned>.front{visibility:hidden}
 .flip.turned>.on-front{--ry:-180deg}
 .flip.turned>.on-back{--ry:0deg}
 .flip:not(.turned):hover>.on-front,.flip:not(.turned):has(>.front:focus-visible)>.on-front,
@@ -158,9 +162,9 @@ a.start{text-decoration:none}
 .flip .marquee::before{left:50px;right:50px}   /* the top row of bulbs clears the corner button, on both sides alike */
 /* the panel has a round bite out of its top-right corner, and the button sits in it: 4px of the cabinet shows round it */
 /* the button's centre is 29px in from the cabinet's corner; --pad is the cabinet's own padding, so the bite stays round it */
-.js .flip .marquee{--pad:10px;--nc:calc(29px - var(--pad));--notch:radial-gradient(circle 23px at calc(100% - var(--nc)) var(--nc),#0000 22.5px,#000 23.5px);
+.js .flip .marquee{--pad:10px;--nc:calc(25px - var(--pad));--notch:radial-gradient(circle 23px at calc(100% - var(--nc)) var(--nc),#0000 22.5px,#000 23.5px);
   -webkit-mask:var(--notch);mask:var(--notch)}
-.turn{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
+.turn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
   display:grid;place-items:center;color:var(--acc);
   background:radial-gradient(circle at 35% 30%,var(--c1),var(--c3));border:2px solid var(--acc);
   box-shadow:0 2px 8px #0009,0 0 12px color-mix(in srgb,var(--glow) 55%,transparent);transition:transform .2s ease}
