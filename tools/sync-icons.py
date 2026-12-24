@@ -7,8 +7,12 @@ from PIL import Image
 
 GAMES = ["nightcap", "velvet-river", "chime-rush-40", "lucky-foil", "jade-lattice", "lilac-lantern", "pebble-tide"]
 root = Path(__file__).resolve().parent.parent
+OLD_FOLDER = {"nightcap": "nightcap-21", "velvet-river": "velvet-river-6", "lucky-foil": "lucky-foil-5", "jade-lattice": "jade-lattice-9",
+              "lilac-lantern": "lilac-lantern-18", "pebble-tide": "pebble-tide-3"}   # the local folders may still have the old names
 for g in GAMES:
     src = root.parent / g / "icon-512.png"
+    if not src.exists() and g in OLD_FOLDER:
+        src = root.parent / OLD_FOLDER[g] / "icon-512.png"
     if not src.exists():
         print(f"MISSING {src} (kept the old copy)")
         continue
