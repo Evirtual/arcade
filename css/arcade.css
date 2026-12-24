@@ -52,18 +52,24 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 
 /* neon sign */
 .sign{text-align:center;padding:clamp(56px,12vw,96px) 24px 0;max-width:640px;margin:0 auto}
-.neon{margin:0;font:400 clamp(52px,16vw,104px)/1 Bungee,Rubik,system-ui,sans-serif;letter-spacing:.04em;color:#ffe6f4;
+.neon{margin:0;font:400 clamp(38px,15vw,104px)/1 Bungee,Rubik,system-ui,sans-serif;letter-spacing:.04em;color:#ffe6f4;
   text-shadow:0 0 4px #fff,0 0 12px var(--pink),0 0 28px var(--pink),0 0 60px #ff4fa3aa}
 .neon span{display:inline-block;padding:.18em .36em .1em;border:3px solid #bff4ff;border-radius:18px;
   box-shadow:0 0 6px #fff,0 0 16px var(--cyan),0 0 40px #4fe3ff88,inset 0 0 16px #4fe3ff66}
 .lede{margin:32px auto 0;max-width:30em;color:var(--dim);font-size:clamp(16px,4.2vw,18px)}
 
-/* the floor: 1 column on phones, 2 on tablets, 3 x 2 on wide screens */
-.floor{padding:var(--gap) 24px;max-width:1180px;margin:0 auto}
-.row{list-style:none;margin:0;padding:0;display:grid;gap:var(--gap) clamp(24px,4vw,44px);
-  grid-template-columns:minmax(0,340px);justify-content:center}
-@media (min-width:700px){.row{grid-template-columns:repeat(2,minmax(0,320px))}}
-@media (min-width:1080px){.row{grid-template-columns:repeat(3,minmax(0,330px))}}
+/* the floor: rows of --n cabinets, --w wide; a short last row sits centred.
+   1 on phones, 2 on small tablets and up, 3 on laptops, 4 + 3 on wide monitors */
+.floor{padding:var(--gap) 24px;margin:0 auto}
+.row{--n:1;--w:340px;--cg:clamp(24px,4vw,44px);list-style:none;margin:0 auto;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap) var(--cg);
+  max-width:calc(var(--n) * var(--w) + (var(--n) - 1) * var(--cg))}
+.row li{flex:0 1 var(--w);display:flex}
+.row li>.cab{flex:1}
+@media (min-width:600px){.row{--n:2;--w:262px}}
+@media (min-width:700px){.row{--w:320px}}
+@media (min-width:1080px){.row{--n:3;--w:330px}}
+@media (min-width:1500px){.row{--n:4}}
 
 /* a cabinet */
 .cab{--lift:0px;display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;position:relative;
@@ -123,6 +129,33 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .exit{text-align:center;max-width:560px;margin:0 auto;padding:8px 24px calc(64px + env(safe-area-inset-bottom));color:var(--dim)}
 .exit p{margin:0 0 20px}
 .exit a{color:var(--cyan);text-underline-offset:4px}
+/* very narrow phones (folded): the link stays on one line instead of leaving the address alone */
+@media (max-width:330px){.exit a{font-size:14px;white-space:nowrap}}
+
+/* short sideways screens (phones on their side, small laptops): a smaller sign, and cabinets that lie down,
+   screen on the left and text on the right, so a whole cabinet fits in the window */
+@media (orientation:landscape) and (max-height:620px){
+  .sign{padding-top:28px}
+  .neon{font-size:clamp(38px,11vh,64px)}
+  .neon span{border-width:2px;border-radius:14px}
+  .lede{margin-top:16px;font-size:16px}
+  .floor{padding-top:36px}
+  .row{--n:1;--w:440px;row-gap:36px}
+  .cab{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;padding:8px}
+  .marquee{grid-column:1/-1;padding:14px 12px 12px}
+  .marquee h2{font-size:20px;margin-top:4px}
+  .screen{margin:8px 0 0;padding:12px;aspect-ratio:1}
+  .screen img{width:80%}
+  .deck{margin:8px 0 0 8px;padding:12px 12px 14px;gap:12px;justify-content:center}
+  .deck p{flex:0;font-size:14px}
+  .start{padding:9px 20px 9px 16px}
+}
+@media (orientation:landscape) and (max-height:620px) and (min-width:820px){.row{--n:2;--w:360px}}
+@media (orientation:landscape) and (max-height:620px) and (min-width:1000px){.row{--w:420px}}
+
+/* big monitors: the same room, one size up, so it does not look like a small island */
+@media (min-width:1900px) and (min-height:1000px){.sign,.floor,.exit{zoom:1.15}}
+@media (min-width:2400px) and (min-height:1300px){.sign,.floor,.exit{zoom:1.35}}
 
 /* motion */
 @keyframes chase{to{background-position:14px 50%}}

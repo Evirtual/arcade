@@ -1,7 +1,7 @@
 {
   "name": "Arcade",
   "short_name": "Arcade",
-  "description": "An arcade room of six free-play browser games. Free credits only, no real money.",
+  "description": "An arcade room of seven free-play browser games. No real money.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
