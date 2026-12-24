@@ -6,12 +6,12 @@ game's live page on GitHub Pages. Plain HTML, CSS and JS with no build step.
 | Cabinet | Game | Live page |
 | --- | --- | --- |
 | Nightcap 21 | Blackjack | https://evirtual.github.io/nightcap-21/ |
-| Velvet River 6 | Texas Hold'em | https://evirtual.github.io/velvet-river-6/ |
+| Velvet River | Texas Hold'em | https://evirtual.github.io/velvet-river/ |
 | Chime Rush 40 | Slot machine | https://evirtual.github.io/chime-rush-40/ |
-| Lucky Foil 5 | Scratch cards | https://evirtual.github.io/lucky-foil-5/ |
-| Jade Lattice 9 | Sudoku | https://evirtual.github.io/jade-lattice-9/ |
-| Lilac Lantern 18 | Escape room | https://evirtual.github.io/lilac-lantern-18/ |
-| Pebble Tide 3 | Match-3 puzzle | https://evirtual.github.io/pebble-tide-3/ |
+| Lucky Foil | Scratch cards | https://evirtual.github.io/lucky-foil/ |
+| Jade Lattice | Sudoku | https://evirtual.github.io/jade-lattice/ |
+| Lilac Lantern | Escape room | https://evirtual.github.io/lilac-lantern/ |
+| Pebble Tide | Match-3 puzzle | https://evirtual.github.io/pebble-tide/ |
 
 ## Run locally
 
