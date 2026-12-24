@@ -125,7 +125,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .start::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
 .cab:hover .start,.cab:focus-visible .start{animation:pulse 1s ease-in-out infinite}
 
-/* turning a cabinet round: the "i" button shows its back, with the facts and links. Both faces share one grid cell,
+/* turning a cabinet round: the turning-arrow button shows its back, with the facts and links. Both faces share one grid cell,
    so they are always the same size. Without the script the back stays hidden and the front works as before. */
 .flip{position:relative;display:grid;perspective:1600px}
 .flip>.cab{grid-area:1/1;--ry:0deg;transform:rotateY(var(--ry)) translateY(var(--lift));backface-visibility:hidden;
@@ -153,8 +153,8 @@ a.start{text-decoration:none}
 .turn:hover{transform:scale(1.1)}
 .turn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .turn::after{content:"";position:absolute;inset:-6px}   /* a bigger target for a finger */
-.flip.turned .turn span{font-size:0}
-.flip.turned .turn span::before{content:"\00d7";font:400 24px/1 Rubik,system-ui,sans-serif}
+.turn svg{display:block;margin:auto;transition:transform .5s}
+.flip.turned .turn svg{transform:scaleX(-1)}   /* the same turning arrow, mirrored: turn it back */
 @media (prefers-reduced-motion:reduce){
   .flip>.cab,.flip.turned>.front,.flip.turned>.back,.flip>.back{--ry:0deg}
   .flip>.back,.flip.turned>.front{visibility:hidden}

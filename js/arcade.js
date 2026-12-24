@@ -24,7 +24,7 @@
     cab.classList.add('booting');
     setTimeout(() => { location.href = cab.href; }, 280);
   });
-  // The "i" button turns a cabinet round to show its back: facts and links. The face turned away is inert, so
+  // The turning-arrow button turns a cabinet round to show its back: facts and links. The face turned away is inert, so
   // neither Tab nor a screen reader lands on it. Escape turns the cabinet back.
   const turn = (flip, on, focus) => {
     const btn = flip.querySelector('.turn'), name = flip.querySelector('h2').textContent;
