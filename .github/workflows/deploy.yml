@@ -1,0 +1,45 @@
+# Publishes the arcade on GitHub Pages with the Android test apps beside it, so a download link stays on this site
+# (evirtual.github.io/arcade/apk/<game>.apk) and a phone saves the file straight away. A link to GitHub's own release
+# download goes through two redirects to another server, where phone browsers can stall or open a GitHub page.
+# The apps are not in this repo: each deploy fetches the latest release of every game. After publishing a new app
+# release, run this workflow again (Actions > Deploy > Run workflow) so the arcade serves it.
+# If any app cannot be fetched, the deploy stops and the live page stays as it was.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the Android test apps from each game's latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apk
+          for game in pebble-tide lilac-lantern jade-lattice chime-rush-40 velvet-river nightcap lucky-foil; do
+            gh release download --repo "Evirtual/$game" --pattern "$game.apk" --dir apk
+            unzip -tq "apk/$game.apk" >/dev/null   # a real app file, not an error page
+            echo "$game.apk: $(stat -c %s "apk/$game.apk") bytes"
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
