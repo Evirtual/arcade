@@ -5,7 +5,7 @@ Needs Pillow (py -m pip install pillow)."""
 from pathlib import Path
 from PIL import Image
 
-GAMES = ["nightcap-21", "velvet-river", "chime-rush-40", "lucky-foil", "jade-lattice", "lilac-lantern", "pebble-tide"]
+GAMES = ["nightcap", "velvet-river", "chime-rush-40", "lucky-foil", "jade-lattice", "lilac-lantern", "pebble-tide"]
 root = Path(__file__).resolve().parent.parent
 for g in GAMES:
     src = root.parent / g / "icon-512.png"

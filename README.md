@@ -5,7 +5,7 @@ game's live page on GitHub Pages. Plain HTML, CSS and JS with no build step.
 
 | Cabinet | Game | Live page |
 | --- | --- | --- |
-| Nightcap 21 | Blackjack | https://evirtual.github.io/nightcap-21/ |
+| Nightcap | Blackjack | https://evirtual.github.io/nightcap/ |
 | Velvet River | Texas Hold'em | https://evirtual.github.io/velvet-river/ |
 | Chime Rush 40 | Slot machine | https://evirtual.github.io/chime-rush-40/ |
 | Lucky Foil | Scratch cards | https://evirtual.github.io/lucky-foil/ |
