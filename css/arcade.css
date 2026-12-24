@@ -156,7 +156,11 @@ a.start{text-decoration:none}
 .flip:not(.turned):hover>.on-front,.flip:not(.turned):has(>.front:focus-visible)>.on-front,
 .flip:not(.turned):has(.on-front .turn:hover)>.front{--lift:-6px}
 .flip .marquee::before{left:50px;right:50px}   /* the top row of bulbs clears the corner button, on both sides alike */
-.turn{position:absolute;top:13px;right:13px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
+/* the panel has a round bite out of its top-right corner, and the button sits in it: 4px of the cabinet shows round it */
+/* the button's centre is 29px in from the cabinet's corner; --pad is the cabinet's own padding, so the bite stays round it */
+.js .flip .marquee{--pad:10px;--nc:calc(29px - var(--pad));--notch:radial-gradient(circle 23px at calc(100% - var(--nc)) var(--nc),#0000 22.5px,#000 23.5px);
+  -webkit-mask:var(--notch);mask:var(--notch)}
+.turn{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
   display:grid;place-items:center;color:var(--acc);
   background:radial-gradient(circle at 35% 30%,var(--c1),var(--c3));border:2px solid var(--acc);
   box-shadow:0 2px 8px #0009,0 0 12px color-mix(in srgb,var(--glow) 55%,transparent);transition:transform .2s ease}
@@ -186,6 +190,7 @@ a.start{text-decoration:none}
   .floor{padding-top:36px}
   .row{--n:1;--w:440px;row-gap:36px}
   .cab{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;padding:8px}
+  .js .flip .marquee{--pad:8px}
   .marquee{grid-column:1/-1;padding:14px 12px 12px}
   .marquee h2{font-size:20px;margin-top:4px}
   .screen{margin:8px 0 0;padding:12px;aspect-ratio:1}
