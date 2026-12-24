@@ -125,11 +125,11 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .start::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
 .cab:hover .start,.cab:focus-visible .start{animation:pulse 1s ease-in-out infinite}
 
-/* turning a cabinet round: the turning-arrow button shows its back, with the facts and links. Both faces share one grid cell,
+/* turning a cabinet round: the info button shows its back, with the facts and links. Both faces share one grid cell,
    so they are always the same size. Without the script the back stays hidden and the front works as before. */
 .flip{position:relative;display:grid;perspective:1600px}
 .flip>.cab{grid-area:1/1;--ry:0deg;transform:rotateY(var(--ry)) translateY(var(--lift));backface-visibility:hidden;
-  transition:transform .6s cubic-bezier(.3,.7,.2,1),box-shadow .25s ease}
+  transition:transform .9s cubic-bezier(.45,.05,.25,1),box-shadow .25s ease}
 .flip>.back{--ry:180deg}
 .flip.turned>.front{--ry:-180deg}
 .flip.turned>.back{--ry:0deg}
@@ -153,8 +153,10 @@ a.start{text-decoration:none}
 .turn:hover{transform:scale(1.1)}
 .turn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .turn::after{content:"";position:absolute;inset:-6px}   /* a bigger target for a finger */
-.turn svg{display:block;margin:auto;transition:transform .5s}
-.flip.turned .turn svg{transform:scaleX(-1)}   /* the same turning arrow, mirrored: turn it back */
+.turn svg{grid-area:1/1;display:block;transition:opacity .3s,transform .45s}
+/* the info sign on the front, a back arrow once turned */
+.turn .back-arrow,.flip.turned .turn .info{opacity:0;transform:scale(.4) rotate(-90deg)}
+.flip.turned .turn .back-arrow{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .flip>.cab,.flip.turned>.front,.flip.turned>.back,.flip>.back{--ry:0deg}
   .flip>.back,.flip.turned>.front{visibility:hidden}
