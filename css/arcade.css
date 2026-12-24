@@ -125,7 +125,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .start::before{content:"";width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
 .cab:hover .start,.cab:focus-visible .start{animation:pulse 1s ease-in-out infinite}
 
-/* turning a cabinet round: the info button shows its back, with the facts and links. Both faces share one grid cell,
+/* turning a cabinet round: the info button in its corner shows its back, with the facts and links. Both faces share one grid cell,
    so they are always the same size. Without the script the back stays hidden and the front works as before. */
 .flip{position:relative;display:grid;perspective:1600px}
 .flip>.cab{grid-area:1/1;--ry:0deg;transform:rotateY(var(--ry)) translateY(var(--lift));backface-visibility:hidden;
@@ -139,28 +139,35 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .facts div{display:grid;grid-template-columns:5.2em 1fr;gap:10px;align-items:baseline}
 .facts dt{font:600 11px/1.4 Rubik,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
 .facts dd{margin:0;color:#efe6f6;font-size:14px;line-height:1.45}
-.facts small{color:#c9bfd4;font-size:12.5px}
+.facts small{display:block;color:#c9bfd4;font-size:12.5px}   /* the size note goes under the link */
 .back a:not(.start){color:#fff;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:2px}
 .back a:not(.start):hover{color:var(--acc)}
 .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.links a{white-space:nowrap}   /* "Source code" never breaks, leaving one word alone */
 .back .deck{flex:0;gap:16px;padding:18px 18px 20px}
 .back .deck p{flex:0}
 a.start{text-decoration:none}
-.turn{position:absolute;z-index:2;top:-13px;right:-13px;width:38px;height:38px;border-radius:50%;padding:0;cursor:pointer;
-  display:grid;place-items:center;color:var(--acc);font:400 17px/1 Bungee,Rubik,system-ui,sans-serif;
+/* each face carries its own button in its top-right corner, on a layer that turns with that face */
+.corner{grid-area:1/1;position:relative;pointer-events:none;--ry:0deg;--lift:0px;transform:rotateY(var(--ry)) translateY(var(--lift));
+  backface-visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.corner.on-back{--ry:180deg}
+.flip.turned>.on-front{--ry:-180deg}
+.flip.turned>.on-back{--ry:0deg}
+.flip:not(.turned):hover>.on-front,.flip:not(.turned):has(>.front:focus-visible)>.on-front,
+.flip:not(.turned):has(.on-front .turn:hover)>.front{--lift:-6px}
+.flip .marquee::before{left:50px;right:50px}   /* the top row of bulbs clears the corner button, on both sides alike */
+.turn{position:absolute;top:13px;right:13px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
+  display:grid;place-items:center;color:var(--acc);
   background:radial-gradient(circle at 35% 30%,var(--c1),var(--c3));border:2px solid var(--acc);
-  box-shadow:0 4px 12px #000a,0 0 14px color-mix(in srgb,var(--glow) 60%,transparent);transition:transform .2s ease}
+  box-shadow:0 2px 8px #0009,0 0 12px color-mix(in srgb,var(--glow) 55%,transparent);transition:transform .2s ease}
 .turn:hover{transform:scale(1.1)}
 .turn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .turn::after{content:"";position:absolute;inset:-6px}   /* a bigger target for a finger */
-.turn svg{grid-area:1/1;display:block;transition:opacity .3s,transform .45s}
-/* the info sign on the front, a back arrow once turned */
-.turn .back-arrow,.flip.turned .turn .info{opacity:0;transform:scale(.4) rotate(-90deg)}
-.flip.turned .turn .back-arrow{opacity:1;transform:none}
+.turn svg{display:block}
 @media (prefers-reduced-motion:reduce){
-  .flip>.cab,.flip.turned>.front,.flip.turned>.back,.flip>.back{--ry:0deg}
-  .flip>.back,.flip.turned>.front{visibility:hidden}
-  .flip.turned>.back{visibility:visible}
+  .flip>.cab,.flip.turned>.front,.flip.turned>.back,.flip>.back,.flip>.corner,.flip.turned>.corner{--ry:0deg}
+  .flip>.back,.flip.turned>.front,.flip>.on-back,.flip.turned>.on-front{visibility:hidden}
+  .flip.turned>.back,.flip.turned>.on-back{visibility:visible}
 }
 /* footer */
 .exit{text-align:center;max-width:560px;margin:0 auto;padding:8px 24px calc(64px + env(safe-area-inset-bottom));color:var(--dim)}
@@ -217,5 +224,5 @@ a.start{text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .row li{opacity:1;transform:none}
-  .cab:hover,.cab:focus-visible{--lift:0px}
+  .cab:hover,.cab:focus-visible,.flip>.corner,.flip>.front{--lift:0px}
 }

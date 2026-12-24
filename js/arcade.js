@@ -24,18 +24,17 @@
     cab.classList.add('booting');
     setTimeout(() => { location.href = cab.href; }, 280);
   });
-  // The info button turns a cabinet round to show its back: facts and links. The face turned away is inert, so
-  // neither Tab nor a screen reader lands on it. Escape turns the cabinet back.
+  // The info button in a cabinet's corner turns it round to show its back: facts and links. The face turned away is inert, so
+  // neither Tab nor a screen reader lands on it. Escape, or the back arrow on the back, turns it back.
   const turn = (flip, on, focus) => {
-    const btn = flip.querySelector('.turn'), name = flip.querySelector('h2').textContent;
     flip.classList.toggle('turned', on);
-    flip.querySelector('.front').inert = on; flip.querySelector('.back').inert = !on;
-    btn.setAttribute('aria-expanded', on); btn.setAttribute('aria-label', (on ? 'Back to ' : 'About ') + name);
-    if (focus) btn.focus();
+    for (const [sel, shown] of [['.front', !on], ['.on-front', !on], ['.back', on], ['.on-back', on]]) flip.querySelector(sel).inert = !shown;
+    flip.querySelectorAll('.turn').forEach(b => b.setAttribute('aria-expanded', on));
+    if (focus) flip.querySelector(on ? '.on-back .turn' : '.on-front .turn').focus();
   };
   document.querySelectorAll('.flip').forEach(flip => {
-    flip.querySelector('.back').hidden = false; flip.querySelector('.turn').hidden = false; turn(flip, false);
-    flip.querySelector('.turn').addEventListener('click', () => turn(flip, !flip.classList.contains('turned')));
+    flip.querySelector('.back').hidden = false; turn(flip, false);
+    flip.querySelectorAll('.turn').forEach(b => { b.hidden = false; b.addEventListener('click', () => turn(flip, !flip.classList.contains('turned'), true)); });
   });
   addEventListener('keydown', e => {
     const flip = e.key === 'Escape' && document.activeElement?.closest('.flip.turned');
