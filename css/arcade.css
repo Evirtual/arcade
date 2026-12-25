@@ -149,12 +149,14 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 a.start{text-decoration:none}
 /* each face carries its own button in its top-right corner, on a layer that turns with that face */
 .corner{grid-area:1/1;position:relative;pointer-events:none;--ry:0deg;--lift:0px;transform:rotateY(var(--ry)) translateY(var(--lift));
-  backface-visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+  backface-visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.25,1),visibility 0s .34s}
 .corner.on-back{--ry:180deg}
 /* The side facing away is also hidden outright, from the moment the turn passes edge-on: backface-visibility alone let a
-   phone show bits of it through the other side, such as the underline of a link */
-.flip>.cab{transition:transform .9s cubic-bezier(.45,.05,.25,1),box-shadow .25s ease,visibility 0s .45s}
-.flip:not(.turned)>.back,.flip.turned>.front{visibility:hidden}
+   phone show bits of it through the other side, such as the underline of a link. The eased turn is edge-on at 0.34s of
+   its 0.9s (the curve reaches half way at 38% of the time): swapping later left a moment with neither side shown, and
+   only the corner button turning on its own. Each corner button hides and shows with its own side. */
+.flip>.cab{transition:transform .9s cubic-bezier(.45,.05,.25,1),box-shadow .25s ease,visibility 0s .34s}
+.flip:not(.turned)>.back,.flip.turned>.front,.flip:not(.turned)>.on-back,.flip.turned>.on-front{visibility:hidden}
 .flip.turned>.on-front{--ry:-180deg}
 .flip.turned>.on-back{--ry:0deg}
 .flip:not(.turned):hover>.on-front,.flip:not(.turned):has(>.front:focus-visible)>.on-front,
