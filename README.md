@@ -1,6 +1,6 @@
 # Arcade
 
-An arcade room for seven free-play games: one cabinet per game, each in that game's own colours, and a tap opens the
+An arcade room for free-play games, in the browser or on Android: one cabinet per game, each in that game's own colours, and a tap opens the
 game's live page on GitHub Pages. Plain HTML, CSS and JS with no build step.
 
 | Cabinet | Game | Live page |
