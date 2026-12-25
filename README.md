@@ -5,13 +5,13 @@ game's live page on GitHub Pages. Plain HTML, CSS and JS with no build step.
 
 | Cabinet | Game | Live page |
 | --- | --- | --- |
-| Pebble Tide | Match-3 puzzle | https://evirtual.github.io/pebble-tide/ |
-| Lilac Lantern | Escape room | https://evirtual.github.io/lilac-lantern/ |
-| Jade Lattice | Sudoku | https://evirtual.github.io/jade-lattice/ |
-| Chime Rush 40 | Slot machine | https://evirtual.github.io/chime-rush-40/ |
-| Velvet River | Texas Hold'em | https://evirtual.github.io/velvet-river/ |
-| Nightcap | Blackjack | https://evirtual.github.io/nightcap/ |
-| Lucky Foil | Scratch cards | https://evirtual.github.io/lucky-foil/ |
+| Pebble Tide | Match-3 puzzle | https://pebbletide.edgarasneverdauskas.com/ |
+| Lilac Lantern | Escape room | https://lilaclantern.edgarasneverdauskas.com/ |
+| Jade Lattice | Sudoku | https://jadelattice.edgarasneverdauskas.com/ |
+| Chime Rush 40 | Slot machine | https://chimerush40.edgarasneverdauskas.com/ |
+| Velvet River | Texas Hold'em | https://velvetriver.edgarasneverdauskas.com/ |
+| Nightcap | Blackjack | https://nightcap.edgarasneverdauskas.com/ |
+| Lucky Foil | Scratch cards | https://luckyfoil.edgarasneverdauskas.com/ |
 
 ## Run locally
 
@@ -39,9 +39,9 @@ tapped screen flashes before the game opens. With "reduce motion" turned on in t
   `sh tools/render/build.sh` (needs Microsoft Edge and Pillow). Rebuild after a game changes its icon, since the
   social picture shows all seven.
 - `index.html` has the description, Open Graph and Twitter card tags, and JSON-LD listing the seven games.
-- The site's address (`https://evirtual.github.io/arcade/`) is written in the canonical link, `og:url`, `og:image`,
+- The site's address (`https://arcade.edgarasneverdauskas.com/`) is written in the canonical link, `og:url`, `og:image`,
   `twitter:image`, the JSON-LD, `robots.txt` and `sitemap.xml`. Change them all together when the subdomain goes live.
-- Crawlers only read `robots.txt` at the root of a domain, so it does nothing at `evirtual.github.io/arcade/` and
+- Crawlers only read `robots.txt` at the root of a domain, so it does nothing at `arcade.edgarasneverdauskas.com/` and
   starts to count on the subdomain. Until then, submit `sitemap.xml` in Google Search Console.
 
 ## Screen sizes

@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /tools/
 
-Sitemap: https://evirtual.github.io/arcade/sitemap.xml
+Sitemap: https://arcade.edgarasneverdauskas.com/sitemap.xml

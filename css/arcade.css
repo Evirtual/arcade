@@ -159,8 +159,9 @@ a.start{text-decoration:none}
 .flip:not(.turned)>.back,.flip.turned>.front,.flip:not(.turned)>.on-back,.flip.turned>.on-front{visibility:hidden}
 .flip.turned>.on-front{--ry:-180deg}
 .flip.turned>.on-back{--ry:0deg}
-.flip:not(.turned):hover>.on-front,.flip:not(.turned):has(>.front:focus-visible)>.on-front,
-.flip:not(.turned):has(.on-front .turn:hover)>.front{--lift:-6px}
+.flip:not(.turned):hover>.on-front,.flip:not(.turned):has(>.front:focus-visible)>.on-front{--lift:-6px}
+/* under the pointer the corner button lights up and grows a little where it is; the cabinet stays still */
+.flip:has(.turn:hover)>.corner{--lift:0px}
 .flip .marquee::before{left:50px;right:50px}   /* the top row of bulbs clears the corner button, on both sides alike */
 /* the panel has a round bite out of its top-right corner, and the button sits in it: 4px of the cabinet shows round it */
 /* the button's centre is 29px in from the cabinet's corner; --pad is the cabinet's own padding, so the bite stays round it */
@@ -169,8 +170,8 @@ a.start{text-decoration:none}
 .turn{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;padding:0;cursor:pointer;pointer-events:auto;
   display:grid;place-items:center;color:var(--acc);
   background:radial-gradient(circle at 35% 30%,var(--c1),var(--c3));border:2px solid var(--acc);
-  box-shadow:0 2px 8px #0009,0 0 12px color-mix(in srgb,var(--glow) 55%,transparent);transition:transform .2s ease}
-.turn:hover{transform:scale(1.1)}
+  box-shadow:0 2px 8px #0009,0 0 12px color-mix(in srgb,var(--glow) 55%,transparent);transition:box-shadow .2s ease,color .2s ease,transform .2s ease}
+.turn:hover{transform:scale(1.08);color:#fff;box-shadow:0 2px 8px #0009,0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent),0 0 22px var(--glow)}
 .turn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .turn::after{content:"";position:absolute;inset:-6px}   /* a bigger target for a finger */
 .turn svg{display:block}

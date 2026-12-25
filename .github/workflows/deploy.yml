@@ -1,5 +1,5 @@
 # Publishes the arcade on GitHub Pages with the Android test apps beside it, so a download link stays on this site
-# (evirtual.github.io/arcade/apk/<game>.apk) and a phone saves the file straight away. A link to GitHub's own release
+# (arcade.edgarasneverdauskas.com/apk/<game>.apk) and a phone saves the file straight away. A link to GitHub's own release
 # download goes through two redirects to another server, where phone browsers can stall or open a GitHub page.
 # The apps are not in this repo: each deploy fetches the latest release of every game. After publishing a new app
 # release, run this workflow again (Actions > Deploy > Run workflow) so the arcade serves it.
