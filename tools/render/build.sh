@@ -16,7 +16,10 @@ sleep 4
 py - <<'PY'
 from PIL import Image
 fill = Image.open('icon-512.png').convert('RGB')
-fill.resize((192, 192), Image.LANCZOS).save('icon-192.png', optimize=True)
+# icon-192.png and icon-512.png (full size) stay for phones holding the old manifest; the manifest names the 82% ones
+safe = Image.open('icon-maskable-82-512.png').convert('RGB')
+safe.save('icon-82-512.png', optimize=True)
+safe.resize((192, 192), Image.LANCZOS).save('icon-82-192.png', optimize=True)
 fill.resize((180, 180), Image.LANCZOS).save('apple-touch-icon.png', optimize=True)
 clear = Image.open('tools/render/clear-512.png').convert('RGBA')
 ims = [clear.resize((s, s), Image.LANCZOS) for s in (48, 32, 16)]
