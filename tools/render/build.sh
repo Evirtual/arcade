@@ -8,7 +8,8 @@ R="$(pwd -W 2>/dev/null || pwd)"
 shot(){ "$E" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --force-device-scale-factor=1 \
   --virtual-time-budget=4000 --window-size="$1" --screenshot="$R/$2" "http://127.0.0.1:5230/$3"; }
 shot 512,512 icon-512.png "tools/render/icon.html?fill=1"
-shot 512,512 icon-maskable-512.png "tools/render/icon.html?bleed=1"
+# icon-maskable-512.png (?bleed=1, 80%) stays as it is for phones holding the old manifest; the manifest names the 82% one
+shot 512,512 icon-maskable-82-512.png "tools/render/icon.html?safe=1"
 shot 512,512 tools/render/clear-512.png "tools/render/icon.html"
 shot 1200,630 og-image.png "tools/render/og.html"
 sleep 4

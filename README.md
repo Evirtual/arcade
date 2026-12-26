@@ -34,7 +34,7 @@ tapped screen flashes before the game opens. With "reduce motion" turned on in t
 ## Icons, social preview and search
 
 - `favicon.svg` is the source for the favicon (`favicon.ico`), the app icons (`icon-192.png`, `icon-512.png`,
-  `icon-maskable-512.png`, `apple-touch-icon.png`). `tools/render/og.html` is the source for `og-image.jpg`, the
+  `icon-maskable-82-512.png`, `apple-touch-icon.png`; the older `icon-maskable-512.png` stays for phones holding the old manifest). `tools/render/og.html` is the source for `og-image.jpg`, the
   1200 x 630 picture shown when the link is shared. To rebuild them all, serve the repo on port 5230 and run
   `sh tools/render/build.sh` (needs Microsoft Edge and Pillow). Rebuild after a game changes its icon, since the
   social picture shows all seven.

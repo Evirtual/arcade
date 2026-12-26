@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<!-- Renders favicon.svg at the window size: ?fill=1 fills the corners (apple-touch), ?bleed=1 also shrinks it into the safe zone (maskable). -->
+<!-- Renders favicon.svg at the window size: ?fill=1 fills the corners (apple-touch), ?bleed=1 also shrinks it to 80% (the first maskable icon, kept for phones holding the old manifest); ?safe=1 shrinks it to 65.93%, so the frame's corners sit at 82% of the circle Android shows after cropping about 6.5% a side (icon-maskable-82-512.png). -->
 <html><head><style>html,body{margin:0;background:transparent;overflow:hidden}
 img{display:block;width:100vw;height:100vh}
-.fill body,.bleed body{background:#140a22}.bleed img{width:80vw;height:80vh;margin:10vh 10vw}</style></head>
-<body><img src="../../favicon.svg" alt=""><script>document.documentElement.className=location.search.includes('bleed')?'bleed':location.search.includes('fill')?'fill':''</script></body></html>
+.fill body,.bleed body{background:#140a22}.bleed img{width:80vw;height:80vh;margin:10vh 10vw}.safe body{background:#140a22}.safe img{width:65.93vw;height:65.93vh;margin:17.035vh 17.035vw}</style></head>
+<body><img src="../../favicon.svg" alt=""><script>document.documentElement.className=location.search.includes('safe')?'safe':location.search.includes('bleed')?'bleed':location.search.includes('fill')?'fill':''</script></body></html>
