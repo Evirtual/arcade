@@ -33,9 +33,10 @@ tapped screen flashes before the game opens. With "reduce motion" turned on in t
 
 ## Icons, social preview and search
 
-- `favicon.svg` is the source for the favicon (`favicon.ico`), the app icons (`icon-82-192.png`, `icon-82-512.png`,
-  `icon-maskable-82-512.png`: the frame's corners at 82% of the circle Android shows; `apple-touch-icon.png` at full size;
-  the older `icon-192.png`, `icon-512.png` and `icon-maskable-512.png` stay for phones holding the old manifest). `tools/render/og.html` is the source for `og-image.jpg`, the
+- `favicon.svg` is the source for the favicon (`favicon.ico`), the app icons (`icon-88-192.png`, `icon-88-512.png`,
+  `icon-maskable-88-512.png`: the frame's corners at 88% of the circle Android shows, the safe ring all the arcade's icons
+  share; `apple-touch-icon.png` at full size; the older `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` and the
+  `-82-` files stay for phones holding an older manifest). `tools/render/og.html` is the source for `og-image.jpg`, the
   1200 x 630 picture shown when the link is shared. To rebuild them all, serve the repo on port 5230 and run
   `sh tools/render/build.sh` (needs Microsoft Edge and Pillow). Rebuild after a game changes its icon, since the
   social picture shows all seven.

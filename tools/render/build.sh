@@ -8,18 +8,18 @@ R="$(pwd -W 2>/dev/null || pwd)"
 shot(){ "$E" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 --force-device-scale-factor=1 \
   --virtual-time-budget=4000 --window-size="$1" --screenshot="$R/$2" "http://127.0.0.1:5230/$3"; }
 shot 512,512 icon-512.png "tools/render/icon.html?fill=1"
-# icon-maskable-512.png (?bleed=1, 80%) stays as it is for phones holding the old manifest; the manifest names the 82% one
-shot 512,512 icon-maskable-82-512.png "tools/render/icon.html?safe=1"
+# icon-maskable-512.png (80%) and the -82- files stay as they are for phones holding an older manifest; the manifest names the 88% ones
+shot 512,512 icon-maskable-88-512.png "tools/render/icon.html?safe=1"
 shot 512,512 tools/render/clear-512.png "tools/render/icon.html"
 shot 1200,630 og-image.png "tools/render/og.html"
 sleep 4
 py - <<'PY'
 from PIL import Image
 fill = Image.open('icon-512.png').convert('RGB')
-# icon-192.png and icon-512.png (full size) stay for phones holding the old manifest; the manifest names the 82% ones
-safe = Image.open('icon-maskable-82-512.png').convert('RGB')
-safe.save('icon-82-512.png', optimize=True)
-safe.resize((192, 192), Image.LANCZOS).save('icon-82-192.png', optimize=True)
+# icon-192.png and icon-512.png (full size) stay for phones holding an older manifest; the manifest names the 88% ones
+safe = Image.open('icon-maskable-88-512.png').convert('RGB')
+safe.save('icon-88-512.png', optimize=True)
+safe.resize((192, 192), Image.LANCZOS).save('icon-88-192.png', optimize=True)
 fill.resize((180, 180), Image.LANCZOS).save('apple-touch-icon.png', optimize=True)
 clear = Image.open('tools/render/clear-512.png').convert('RGBA')
 ims = [clear.resize((s, s), Image.LANCZOS) for s in (48, 32, 16)]
