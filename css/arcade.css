@@ -59,7 +59,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .lede{margin:32px auto 0;max-width:30em;color:var(--dim);font-size:clamp(16px,4.2vw,18px)}
 
 /* the floor: rows of --n cabinets, --w wide; a short last row sits centred.
-   1 on phones, 2 on small tablets and up, 3 on laptops, 4 + 3 on wide monitors */
+   1 on phones, 2 on small tablets and up, 3 at most from laptops up, so wide monitors get 3 + 3 + 1 */
 .floor{padding:var(--gap) 24px;margin:0 auto}
 .row{--n:1;--w:340px;--cg:clamp(24px,4vw,44px);list-style:none;margin:0 auto;padding:0;
   display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap) var(--cg);
@@ -69,7 +69,6 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 @media (min-width:600px){.row{--n:2;--w:262px}}
 @media (min-width:700px){.row{--w:320px}}
 @media (min-width:1080px){.row{--n:3;--w:330px}}
-@media (min-width:1500px){.row{--n:4}}
 
 /* a cabinet */
 .cab{--lift:0px;display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;position:relative;
