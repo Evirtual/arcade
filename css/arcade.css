@@ -139,6 +139,9 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .facts dt{font:600 11px/1.4 Rubik,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
 .facts dd{margin:0;color:#efe6f6;font-size:14px;line-height:1.45}
 .facts small{display:block;color:#c9bfd4;font-size:12.5px}   /* the size note goes under the link */
+/* on the narrowest phones the back sets the cabinet's height: its rows sit closer there, so the version row the deploy
+   adds does not make the cabinets taller (phones on their side have their own spacing, below) */
+@media (max-width:340px){.facts{gap:7px;padding-top:12px;padding-bottom:12px}}
 .back a:not(.start){color:#fff;text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:2px}
 .back a:not(.start):hover{color:var(--acc)}
 .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}

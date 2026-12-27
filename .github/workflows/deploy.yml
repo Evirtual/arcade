@@ -27,16 +27,29 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch the Android test apps from each game's latest release
+      # Each cabinet's back shows the version of the app it hands out, read here from the app file itself on every deploy,
+      # so it never goes stale. It is checked against the release's tag (android-<version>); if it cannot be read or the
+      # two differ, the deploy stops. A local copy has only the marker comment, so it shows no version row.
+      - name: Fetch the Android test apps from each game's latest release, and show their versions
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p apk
+          aapt2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
           for game in pebble-tide lilac-lantern jade-lattice chime-rush-40 velvet-river nightcap lucky-foil; do
-            gh release download --repo "Evirtual/$game" --pattern "$game.apk" --dir apk
+            tag=$(gh release view --repo "Evirtual/$game" --json tagName -q .tagName)
+            gh release download "$tag" --repo "Evirtual/$game" --pattern "$game.apk" --dir apk
             unzip -tq "apk/$game.apk" >/dev/null   # a real app file, not an error page
-            echo "$game.apk: $(stat -c %s "apk/$game.apk") bytes"
+            v=$("$aapt2" dump badging "apk/$game.apk" | sed -n "s/^package: .* versionName='\([^']*\)'.*/\1/p")
+            if ! [[ "$v" =~ ^[0-9]+(\.[0-9]+)+$ ]] || [ "$tag" != "android-$v" ]; then
+              echo "::error::$game: version '$v' read from the app does not match the release tag '$tag'"; exit 1
+            fi
+            marker="<!-- version: $game -->"
+            [ "$(grep -cF "$marker" index.html)" = 1 ] || { echo "::error::$game: no single version marker in index.html"; exit 1; }
+            sed -i "s|$marker|<div><dt>Version</dt><dd>$v</dd></div>|" index.html
+            echo "$game.apk: $(stat -c %s "apk/$game.apk") bytes, version $v ($tag)"
           done
+          if grep -q '<!-- version: ' index.html; then echo "::error::a version marker was left unfilled"; exit 1; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
