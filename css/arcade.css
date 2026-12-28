@@ -84,7 +84,7 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .details:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .details svg{flex:none}
 /* the count while searching ("2 of 7 games"): its line is kept empty otherwise */
-.found{display:none;margin:8px 0 0;min-height:21px;font-size:14px;line-height:21px;color:var(--dim)}
+.found{display:none;margin:8px 0 0;min-height:1.5em;font-size:14px;line-height:1.5;color:var(--dim)}   /* in em, not px: the phone's text size scales a px line but not a px box */
 .scripted .found{display:block}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .nomatch{text-align:center;padding:8px 24px 24px}
