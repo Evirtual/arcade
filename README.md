@@ -54,3 +54,17 @@ alone on a last line. Paste into the console, or run it from a test driver:
 `(0, eval)(await (await fetch('tools/layout-check.js')).text())`. On 2026-12-24 it passed at all 27 sizes in the
 shared screen-size list (phones upright and sideways, tablets, folding phones, laptops, monitors up to 3440 x 1440).
 Short sideways screens get lying-down cabinets; monitors from 1900 px wide get the room one size up.
+
+## Turning cabinets round
+
+Each cabinet's info button turns it round to its back (facts and links); Escape or the back arrow turns it back. The
+button under the sign turns them all: while any front shows it says "Show all details" and turns the rest to their
+backs, and once every back shows it says "Show all games" and turns them all back. The turns start 70 ms apart,
+those in sight first, so each one's restyling gets a frame of its own on slow phones. Nothing is remembered between
+visits, and without JavaScript the button is not there (the inline script in the head keeps its room from the first
+paint, so the cabinets do not move down when it shows).
+
+`tools/turn-all-check.js` presses it through every case (none, some or all turned, turns by hand in between, a fast
+double press, a press during a turn, Escape, scrolled down) and checks what shows, the button's words, inert faces,
+`aria-expanded`, the page height and the scroll position: on a freshly loaded page,
+`await (0, eval)(await (await fetch('tools/turn-all-check.js')).text())`, then reload.

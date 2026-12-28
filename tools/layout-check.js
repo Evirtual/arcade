@@ -25,13 +25,13 @@
   if (cabH > H - 16) faults.push(`a cabinet (${Math.round(cabH)}px tall) is taller than the window`);
   if (cabW < 220) faults.push(`cabinets only ${Math.round(cabW)}px wide`);
   // text that does not fit its box
-  for (const el of document.querySelectorAll('.neon span, .marquee h2, .kind, .start, .deck p, .lede, .exit p')) {
+  for (const el of document.querySelectorAll('.neon span, .marquee h2, .kind, .start, .deck p, .lede, .exit p, .all-turn span')) {
     const r = el.getBoundingClientRect(), box = el.parentElement.getBoundingClientRect();
     if (el.scrollWidth > el.clientWidth + 1 || r.left < box.left - 1 || r.right > box.right + 1 || r.right > W || r.left < 0)
       faults.push(`text does not fit: "${el.textContent.trim().slice(0, 24)}"`);
   }
   // one word alone on the last line
-  for (const el of document.querySelectorAll('p, h1, h2, .kind, .start, .exit a')) {
+  for (const el of document.querySelectorAll('p, h1, h2, .kind, .start, .exit a, .all-turn span')) {
     const words = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n; (n = walker.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
       const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
@@ -43,6 +43,12 @@
   // the Play buttons are decoration inside a big link, but should still read as buttons
   const start = document.querySelector('.start').getBoundingClientRect();
   if (start.height < 32) faults.push(`Play button only ${Math.round(start.height)}px tall`);
+  // the turn-all button: on one line, inside the window, big enough for a finger
+  const all = document.querySelector('.all-turn');
+  if (all && !all.hidden) { const r = all.getBoundingClientRect();
+    if (r.height < 44 || r.width < 44) faults.push(`turn-all button only ${Math.round(r.width)}x${Math.round(r.height)}px`);
+    const rg = document.createRange(); rg.selectNodeContents(all.querySelector('span'));
+    if (new Set([...rg.getClientRects()].map(x => Math.round(x.top))).size > 1) faults.push('turn-all button wraps'); }
   const sign = document.querySelector('.neon span').getBoundingClientRect();
   return `${W}x${H}: ${faults.length ? faults.join('; ') : 'ok'} | rows ${rows.map(r => r.items.length).join('+')}, cabinet ${Math.round(cabW)}x${Math.round(cabH)}, sign ${Math.round(sign.width)}px, first cabinet at ${Math.round(cabs[0].top + scrollY)}px`;
 })()

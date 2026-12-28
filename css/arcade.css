@@ -57,6 +57,18 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .neon span{display:inline-block;padding:.18em .36em .1em;border:3px solid #bff4ff;border-radius:18px;
   box-shadow:0 0 6px #fff,0 0 16px var(--cyan),0 0 40px #4fe3ff88,inset 0 0 16px #4fe3ff66}
 .lede{margin:32px auto 0;max-width:30em;color:var(--dim);font-size:clamp(16px,4.2vw,18px)}
+/* one button turns every cabinet round at once. It needs the script, so it is hidden without it; the inline script in the
+   head marks the page first, so its room is there from the first paint and the cabinets do not move down when it shows */
+.all{margin:0}
+.scripted .all{margin-top:24px;min-height:46px}
+.all-turn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;min-width:14.5em;padding:0 22px;
+  border-radius:999px;cursor:pointer;font:600 14px/1.2 Rubik,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  color:#dff9ff;background:#4fe3ff14;border:2px solid #bff4ff;
+  box-shadow:0 0 10px #4fe3ff66,inset 0 0 10px #4fe3ff33;transition:box-shadow .2s ease,background .2s ease,color .2s ease}
+.all-turn[hidden]{display:none}
+.all-turn:hover{color:#fff;background:#4fe3ff26;box-shadow:0 0 18px #4fe3ffaa,inset 0 0 12px #4fe3ff55}
+.all-turn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.all-turn svg{flex:none}
 
 /* the floor: rows of --n cabinets, --w wide; a short last row sits centred.
    1 on phones, 2 on small tablets and up, 3 at most from laptops up, so wide monitors get 3 + 3 + 1 */
@@ -196,6 +208,7 @@ a.start{text-decoration:none}
   .neon{font-size:clamp(38px,11vh,64px)}
   .neon span{border-width:2px;border-radius:14px}
   .lede{margin-top:16px;font-size:16px}
+  .scripted .all{margin-top:14px}
   .floor{padding-top:36px}
   .row{--n:1;--w:440px;row-gap:36px}
   .cab{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;padding:8px}
