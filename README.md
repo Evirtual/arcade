@@ -55,16 +55,23 @@ alone on a last line. Paste into the console, or run it from a test driver:
 shared screen-size list (phones upright and sideways, tablets, folding phones, laptops, monitors up to 3440 x 1440).
 Short sideways screens get lying-down cabinets; monitors from 1900 px wide get the room one size up.
 
-## Turning cabinets round
+## Finding a game, and Details
 
-Each cabinet's info button turns it round to its back (facts and links); Escape or the back arrow turns it back. The
-button under the sign turns them all: while any front shows it says "Show all details" and turns the rest to their
-backs, and once every back shows it says "Show all games" and turns them all back. The turns start 70 ms apart,
-those in sight first, so each one's restyling gets a frame of its own on slow phones. Nothing is remembered between
-visits, and without JavaScript the button is not there (the inline script in the head keeps its room from the first
-paint, so the cabinets do not move down when it shows).
+Each cabinet's info button turns it round to its back (facts and links); Escape or the back arrow turns it back.
 
-`tools/turn-all-check.js` presses it through every case (none, some or all turned, turns by hand in between, a fast
-double press, a press during a turn, Escape, scrolled down) and checks what shows, the button's words, inert faces,
-`aria-expanded`, the page height and the scroll position: on a freshly loaded page,
-`await (0, eval)(await (await fetch('tools/turn-all-check.js')).text())`, then reload.
+The row under the sign has a search field and a Details switch. The field shows only the cabinets that match as you
+type: by name, type and the words in each cabinet's `data-find` (words people use, such as puzzle, cards, slots,
+poker, which must be true for that game). Capitals, accents, apostrophes and hyphens do not matter, and one typing
+mistake in a word (two from 7 letters) still finds it. Every word typed must match. While searching, the line under
+it says how many show ("2 of 7 games"); with none, a sentence and a button show all seven again. The X and Escape
+clear it. Its line is kept empty otherwise, so the cabinets never move down.
+
+Details is on only while every cabinet in sight is turned round: on turns them all to their backs, off to their
+fronts, 70 ms apart, those in sight first (each turn's restyling gets a frame of its own on slow phones). Cabinets
+that come back when a search is cleared follow the switch. Nothing is remembered between visits, and without
+JavaScript the row is not there (the inline script in the head keeps its room from the first paint).
+
+`tools/finder-check.js` types every word and typing mistake it knows, clears, finds nothing, turns while searching and
+checks what shows, the count, what is read out, the switch's state against the cabinets, inert faces and that the
+cabinets never move: on a freshly loaded page, `await (0, eval)(await (await fetch('tools/finder-check.js')).text())`,
+then reload.

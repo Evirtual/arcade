@@ -57,18 +57,47 @@ body{margin:0;color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;min-heig
 .neon span{display:inline-block;padding:.18em .36em .1em;border:3px solid #bff4ff;border-radius:18px;
   box-shadow:0 0 6px #fff,0 0 16px var(--cyan),0 0 40px #4fe3ff88,inset 0 0 16px #4fe3ff66}
 .lede{margin:32px auto 0;max-width:30em;color:var(--dim);font-size:clamp(16px,4.2vw,18px)}
-/* one button turns every cabinet round at once. It needs the script, so it is hidden without it; the inline script in the
-   head marks the page first, so its room is there from the first paint and the cabinets do not move down when it shows */
-.all{margin:0}
-.scripted .all{margin-top:24px;min-height:46px}
-.all-turn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;min-width:14.5em;padding:0 22px;
-  border-radius:999px;cursor:pointer;font:600 14px/1.2 Rubik,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;
-  color:#dff9ff;background:#4fe3ff14;border:2px solid #bff4ff;
-  box-shadow:0 0 10px #4fe3ff66,inset 0 0 10px #4fe3ff33;transition:box-shadow .2s ease,background .2s ease,color .2s ease}
-.all-turn[hidden]{display:none}
-.all-turn:hover{color:#fff;background:#4fe3ff26;box-shadow:0 0 18px #4fe3ffaa,inset 0 0 12px #4fe3ff55}
-.all-turn:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.all-turn svg{flex:none}
+/* the search row: a field to find a game, and a switch that turns every cabinet round (Details). Both need the script, so the
+   row is hidden without it; the inline script in the head marks the page first, so its room (and the count's line under it)
+   is there from the first paint, and the cabinets do not move down when the row shows or a count appears */
+.finder{display:flex;gap:8px;justify-content:center;margin:24px auto 0;max-width:460px;scroll-margin-top:12px}
+.finder[hidden]{display:none}
+.scripted .finder[hidden]{display:flex;visibility:hidden}
+.find{flex:1;position:relative;display:flex;align-items:center;min-width:0}
+.find>svg{position:absolute;left:15px;color:var(--cyan);pointer-events:none}
+.find input{width:100%;min-width:0;height:46px;padding:0 42px 0 44px;border-radius:999px;border:1.5px solid #4fe3ff59;
+  background:#0c0716cc;color:var(--ink);font:500 16px/1 Rubik,system-ui,sans-serif;outline:none;-webkit-appearance:none;appearance:none;
+  transition:border-color .2s ease,box-shadow .2s ease}
+.find input::placeholder{color:#b6abc6;opacity:1}
+.find input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.find input:focus-visible,.find input:focus{border-color:#bff4ff;box-shadow:0 0 0 3px #4fe3ff40,0 0 14px #4fe3ff55}
+.clear{position:absolute;right:5px;width:36px;height:36px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;
+  background:none;color:var(--dim);cursor:pointer}
+.clear[hidden]{display:none}
+.clear:hover{color:#fff;background:#ffffff14}
+.clear:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.details{flex:none;display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 16px 0 13px;border-radius:999px;cursor:pointer;
+  font:600 16px/1 Rubik,system-ui,sans-serif;color:var(--ink);background:#0c0716cc;border:1.5px solid #ffffff3d;
+  transition:background .2s ease,color .2s ease,border-color .2s ease}
+.details:hover{border-color:#bff4ff}
+.details[aria-checked="true"]{background:var(--cyan);border-color:var(--cyan);color:#0a0612;box-shadow:0 0 16px #4fe3ff66}
+.details:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.details svg{flex:none}
+/* the count while searching ("2 of 7 games"): its line is kept empty otherwise */
+.found{display:none;margin:8px 0 0;min-height:21px;font-size:14px;line-height:21px;color:var(--dim)}
+.scripted .found{display:block}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.nomatch{text-align:center;padding:8px 24px 24px}
+.nomatch[hidden]{display:none}
+.nomatch p{margin:0 0 18px;color:var(--ink);font-size:17px}
+.show-all{min-height:46px;padding:0 22px;border-radius:999px;cursor:pointer;font:600 16px/1 Rubik,system-ui,sans-serif;
+  color:#dff9ff;background:#4fe3ff14;border:2px solid #bff4ff;box-shadow:0 0 10px #4fe3ff66}
+.show-all:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.row li[hidden]{display:none}
+/* very narrow phones: the switch keeps only room for its word */
+.find input:placeholder-shown{padding-right:14px}   /* no X while empty: the words get its room */
+/* very narrow phones: the switch keeps only its word, so "Find a game" still fits beside it */
+@media (max-width:340px){.finder{gap:6px}.details{padding:0 12px;gap:0}.details svg{display:none}.find input{padding-left:35px}.find input:placeholder-shown{padding-right:8px}.find>svg{left:11px}}
 
 /* the floor: rows of --n cabinets, --w wide; a short last row sits centred.
    1 on phones, 2 on small tablets and up, 3 at most from laptops up, so wide monitors get 3 + 3 + 1 */
@@ -208,7 +237,7 @@ a.start{text-decoration:none}
   .neon{font-size:clamp(38px,11vh,64px)}
   .neon span{border-width:2px;border-radius:14px}
   .lede{margin-top:16px;font-size:16px}
-  .scripted .all{margin-top:14px}
+  .finder{margin-top:14px}
   .floor{padding-top:36px}
   .row{--n:1;--w:440px;row-gap:36px}
   .cab{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;padding:8px}

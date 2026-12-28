@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/arcade.css">
-<!-- with the script running, room is kept for the turn-all button before it shows, so nothing moves down when it does -->
+<!-- with the script running, room is kept for the search row before it shows, so nothing moves down when it does -->
 <script>document.documentElement.classList.add('scripted')</script>
 </head>
 <body>
@@ -82,12 +82,18 @@
 <header class="sign">
   <h1 class="neon"><span>Arcade</span></h1>
   <p class="lede">Pick a machine and start playing. Free to play, no real&nbsp;money.</p>
-  <p class="all"><button class="all-turn" type="button" aria-controls="about-pebble-tide about-lilac-lantern about-jade-lattice about-chime-rush-40 about-velvet-river about-nightcap about-lucky-foil" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg><span>Show all details</span></button></p>
+  <div class="finder" role="search" hidden>
+    <div class="find"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><input id="find" type="search" placeholder="Find a game" aria-label="Find a game" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="found"><button class="clear" type="button" aria-label="Clear the search" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <button class="details" type="button" role="switch" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg><span>Details</span></button>
+  </div>
+  <p class="found" id="found"></p>
+  <p class="vh" aria-live="polite" id="found-said"></p>
 </header>
 
 <main class="floor">
+  <div class="nomatch" hidden><p></p><button class="show-all" type="button">Show all seven games</button></div>
   <ul class="row">
-    <li>
+    <li data-find="match 3, match three, puzzle, swap, shells, sea stars, sea, ocean, tide pool, crab, levels, battles, guardians, space">
       <div class="flip" style="--c1:#1f6f86;--c2:#0f4660;--c3:#072b40;--acc:#ffd257;--glow:#ffb98a">
         <a class="cab front" href="https://pebbletide.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Match-3 puzzle</span><h2>Pebble Tide</h2></div>
@@ -114,7 +120,7 @@
         <div class="corner on-front"><button class="turn" type="button" aria-controls="about-pebble-tide" aria-expanded="false" aria-label="About Pebble Tide" hidden><svg class="info" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><path d="M9 10.5h4v8.5M9 19h6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="corner on-back"><button class="turn" type="button" aria-controls="about-pebble-tide" aria-expanded="true" aria-label="Back to Pebble Tide" hidden><svg class="back-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg></button></div>
       </div>
     </li>
-    <li>
+    <li data-find="escape, escape room, rooms, puzzle, puzzle boxes, hidden, search, find, hints, lantern, dark">
       <div class="flip" style="--c1:#7b4aa8;--c2:#2a1838;--c3:#120b1a;--acc:#f5c451;--glow:#c48df0">
         <a class="cab front" href="https://lilaclantern.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Escape room</span><h2>Lilac Lantern</h2></div>
@@ -141,7 +147,7 @@
         <div class="corner on-front"><button class="turn" type="button" aria-controls="about-lilac-lantern" aria-expanded="false" aria-label="About Lilac Lantern" hidden><svg class="info" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><path d="M9 10.5h4v8.5M9 19h6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="corner on-back"><button class="turn" type="button" aria-controls="about-lilac-lantern" aria-expanded="true" aria-label="Back to Lilac Lantern" hidden><svg class="back-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg></button></div>
       </div>
     </li>
-    <li>
+    <li data-find="sudoku, puzzle, numbers, number puzzle, logic, grid">
       <div class="flip" style="--c1:#1f8a63;--c2:#0f2a20;--c3:#07110d;--acc:#9af0cd;--glow:#3fd6a0">
         <a class="cab front" href="https://jadelattice.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Sudoku</span><h2>Jade Lattice</h2></div>
@@ -168,7 +174,7 @@
         <div class="corner on-front"><button class="turn" type="button" aria-controls="about-jade-lattice" aria-expanded="false" aria-label="About Jade Lattice" hidden><svg class="info" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><path d="M9 10.5h4v8.5M9 19h6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="corner on-back"><button class="turn" type="button" aria-controls="about-jade-lattice" aria-expanded="true" aria-label="Back to Jade Lattice" hidden><svg class="back-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg></button></div>
       </div>
     </li>
-    <li>
+    <li data-find="slots, slot machine, slot, pokies, fruit machine, reels, lines, paylines, bells, jackpot, jackpots, gamble, respin, casino">
       <div class="flip" style="--c1:#8a1238;--c2:#500d27;--c3:#12040b;--acc:#ffc83a;--glow:#ff2d55">
         <a class="cab front" href="https://chimerush40.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Slot machine</span><h2>Chime Rush&nbsp;40</h2></div>
@@ -194,7 +200,7 @@
         <div class="corner on-front"><button class="turn" type="button" aria-controls="about-chime-rush-40" aria-expanded="false" aria-label="About Chime Rush 40" hidden><svg class="info" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><path d="M9 10.5h4v8.5M9 19h6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="corner on-back"><button class="turn" type="button" aria-controls="about-chime-rush-40" aria-expanded="true" aria-label="Back to Chime Rush 40" hidden><svg class="back-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg></button></div>
       </div>
     </li>
-    <li>
+    <li data-find="poker, texas holdem, hold em, no limit, cards, card game, casino, chips, cash game, sit and go, tournament">
       <div class="flip" style="--c1:#7a3198;--c2:#33134d;--c3:#0d0612;--acc:#f5c451;--glow:#c36bff">
         <a class="cab front" href="https://velvetriver.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Texas Hold'em</span><h2>Velvet River</h2></div>
@@ -220,7 +226,7 @@
         <div class="corner on-front"><button class="turn" type="button" aria-controls="about-velvet-river" aria-expanded="false" aria-label="About Velvet River" hidden><svg class="info" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><path d="M9 10.5h4v8.5M9 19h6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="corner on-back"><button class="turn" type="button" aria-controls="about-velvet-river" aria-expanded="true" aria-label="Back to Velvet River" hidden><svg class="back-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg></button></div>
       </div>
     </li>
-    <li>
+    <li data-find="blackjack, black jack, 21, twenty one, cards, card game, casino, dealer, robot">
       <div class="flip" style="--c1:#1d5a96;--c2:#0b2347;--c3:#050d1b;--acc:#f5c451;--glow:#5aa2ff">
         <a class="cab front" href="https://nightcap.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Blackjack</span><h2>Nightcap</h2></div>
@@ -246,7 +252,7 @@
         <div class="corner on-front"><button class="turn" type="button" aria-controls="about-nightcap" aria-expanded="false" aria-label="About Nightcap" hidden><svg class="info" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="5.5" r="2.2" fill="currentColor"/><path d="M9 10.5h4v8.5M9 19h6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="corner on-back"><button class="turn" type="button" aria-controls="about-nightcap" aria-expanded="true" aria-label="Back to Nightcap" hidden><svg class="back-arrow" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5.5M11 6l-6 6 6 6"/></svg></button></div>
       </div>
     </li>
-    <li>
+    <li data-find="scratch cards, scratchcards, scratch tickets, scratch, tickets, scratchies, lottery, odds">
       <div class="flip" style="--c1:#d8466f;--c2:#33265a;--c3:#0b0a14;--acc:#f5c451;--glow:#ff7aa8">
         <a class="cab front" href="https://luckyfoil.edgarasneverdauskas.com/">
         <div class="marquee"><span class="kind">Scratch cards</span><h2>Lucky Foil</h2></div>
